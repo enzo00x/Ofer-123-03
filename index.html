@@ -10,6 +10,11 @@
 <script async defer src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids=""></script>
 <script>window.pixelId="6b0e3a9558db88b23b36d23e";</script>
 <script async defer src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"></script>
+<!-- Google Tag Manager: GA4 G-6M1L7D5L19 deve ser publicado por este contêiner -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZG9FS5D');</script>
+<!-- Microsoft Clarity: não carrega quando o navegador sinaliza GPC/DNT -->
+<script>if(navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','zmjjvgb8rb');}</script>
+<script defer src="tracking.js"></script>
 <meta content="123 histórias ilustradas, 40 cards visuais e 30 histórias sobre emoções para crianças de 3 a 6 anos." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -1136,6 +1141,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 .review-slide{box-sizing:border-box;flex:0 0 100%;min-width:100%;align-self:flex-start;} .review-slide img,.review-slide img.review-print{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;} .review-viewport{transition:height .3s ease;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;} .review-viewport.is-swiping{cursor:grabbing;} @media(prefers-reduced-motion:reduce){.review-viewport{transition:none;}}
 </style></head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZG9FS5D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <script>document.documentElement.classList.add('quiz-on');</script>
 <main aria-labelledby="quiz-title" id="quiz-screen">
 <div class="quiz-box">
@@ -1572,18 +1578,15 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
       busy = true;
       document.querySelectorAll('.quiz-choice').forEach((item) => item.classList.remove('is-selected'));
       button.classList.add('is-pressed', 'is-selected');
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'quiz_idade_selecionada', faixa_etaria: route[0] });
-      if (typeof window.fbq === 'function') {
-        window.fbq('trackCustom', 'QuizIdadeSelecionada', { faixa_etaria: route[0] });
-      }
+      window.MurphyTracking?.track('quiz_complete', { product_variant: `murphy_${route[0].replaceAll('-', '_')}` }, { once: true });
       const destination = new URL(route[1], window.location.href);
       const query = new URLSearchParams(window.location.search);
       query.forEach((value, key) => destination.searchParams.set(key, value));
-      window.setTimeout(() => window.location.assign(destination.href), 180);
+      window.setTimeout(() => window.location.assign(window.MurphyTracking?.appendAttribution(destination.href) || destination.href), 220);
     });
   });
 })();
 </script>
 </body>
 </html>
+
