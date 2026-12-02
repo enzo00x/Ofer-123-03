@@ -1,0 +1,22 @@
+.format-note{margin:.7rem auto 0!important;color:#36577d!important;font-size:clamp(.78rem,2.5vw,.9rem)!important;font-weight:700!important}
+.cta{position:relative;overflow:hidden;text-transform:none!important;letter-spacing:0!important;min-height:58px;border-radius:17px!important;font-weight:800!important;animation:ctaSoftPulse 3s ease-in-out infinite!important}
+.cta::before{content:""!important;position:absolute!important;inset:-35% auto -35% -35%!important;width:24%!important;background:linear-gradient(100deg,transparent,rgba(255,255,255,.58),transparent)!important;transform:skewX(-18deg)!important;animation:ctaShine 4.8s ease-in-out infinite!important;pointer-events:none!important}
+.final-price{padding:15px 12px 18px!important;margin-top:10px!important;border:1px solid #d7e7e4!important;border-radius:18px!important;background:linear-gradient(180deg,#fff,#f4fbf8)!important;box-shadow:inset 0 1px 0 #fff,0 9px 24px rgba(20,91,66,.08)!important}
+.price-display{display:inline-flex!important;align-items:baseline!important;justify-content:center!important;white-space:nowrap!important;gap:1px!important;font-family:"Baloo 2","DM Sans",sans-serif!important;font-weight:800!important;line-height:.9!important}
+.price-display small{font-size:clamp(1.15rem,4vw,1.45rem)!important;margin-right:5px!important;font-weight:700!important}
+.price-main{font-size:clamp(3.25rem,13vw,4.55rem)!important;letter-spacing:-.055em!important}
+.price-cents{font-size:clamp(1.65rem,6.5vw,2.15rem)!important;letter-spacing:-.035em!important}
+.final-price .price-display,.final-price .price-display small,.final-price .price-display .price-main,.final-price .price-display .price-cents{color:#087443!important}
+.hero-sub strong{color:inherit;font-weight:800}
+@keyframes ctaSoftPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+@keyframes ctaShine{0%,68%{left:-35%;opacity:0}74%{opacity:1}92%,100%{left:115%;opacity:0}}
+@media(max-width:430px){.cta{min-height:56px!important;padding:13px 16px!important}.final-price{padding:13px 8px 16px!important}.format-note{max-width:34ch}}
+@media(prefers-reduced-motion:reduce){.cta,.cta::before{animation:none!important}}
+
+/* Cards dos presentes: capas com a mesma proporção visual das páginas A4. */
+.bonus-stack{gap:24px!important}
+.bonus-card{grid-template-columns:minmax(190px,230px) minmax(0,1fr)!important;align-items:stretch!important;gap:clamp(20px,4vw,34px)!important;padding:clamp(18px,3vw,28px)!important;overflow:hidden!important}
+.bonus-cover{box-sizing:border-box!important;display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:210/297!important;object-fit:contain!important;object-position:center!important;padding:10px!important;border:1px solid #dce7f1!important;border-radius:16px!important;background:linear-gradient(150deg,#fff,#f4f8fb)!important;filter:drop-shadow(0 10px 12px rgba(20,63,101,.16))!important}
+.bonus-copy{min-width:0!important;align-self:center!important}
+.bonus-copy h3{overflow-wrap:anywhere!important}
+@media(max-width:640px){.bonus-card{grid-template-columns:1fr!important;gap:16px!important;padding:16px!important}.bonus-cover{width:min(230px,72vw)!important;margin:0 auto!important;padding:8px!important}.bonus-copy{text-align:left!important}.bonus-copy .bonus-price{justify-content:flex-start!important}}

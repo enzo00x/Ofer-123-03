@@ -6,6 +6,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#eaf6fc" name="theme-color"/>
 <title>123 Leis de Murphy para Crianças</title>
+<!-- UTMify: carregado uma única vez para acompanhar quiz e ofertas na mesma página -->
+<script async defer src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids=""></script>
+<script>window.pixelId="6b0e3a9558db88b23b36d23e";</script>
+<script async defer src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"></script>
 <meta content="123 histórias ilustradas, 40 cards visuais e 30 histórias sobre emoções para crianças de 3 a 6 anos." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -786,14 +790,14 @@ body {
   border-radius: 10px;
   color: #294473;
   background: #ffffffd9;
-  font-size: .88rem;
+  font-size: .82rem;
   font-weight: 800;
 }
 .hero-deal span { margin-right: .16em; }
 .hero-deal strong { color: #087044; }
 .hero h1 { font-size: clamp(2.25rem, 4.8vw, 3.9rem); line-height: 1.01; }
 .hero h1 span { color: #254a9e; }
-.hero-sub { max-width: 45ch; font-size: clamp(.96rem, 2vw, 1.14rem); }
+.hero-sub { max-width: 45ch; font-size: clamp(.92rem, 1.8vw, 1.07rem); }
 .hero-product img {
   border: 1px solid #bddbf2;
   border-radius: clamp(17px, 3vw, 29px);
@@ -1129,7 +1133,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 .review-slide img, .review-slide img.review-print { display: block; width: auto; max-width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; background: transparent; border-radius: 18px; }
 .review-track { align-items: flex-start; }
 </style><style>
-.review-slide{box-sizing:border-box;flex:0 0 100%;min-width:100%;align-self:flex-start;} .review-slide img,.review-slide img.review-print{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;} .review-viewport{transition:height .3s ease;} @media(prefers-reduced-motion:reduce){.review-viewport{transition:none;}}
+.review-slide{box-sizing:border-box;flex:0 0 100%;min-width:100%;align-self:flex-start;} .review-slide img,.review-slide img.review-print{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;} .review-viewport{transition:height .3s ease;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;} .review-viewport.is-swiping{cursor:grabbing;} @media(prefers-reduced-motion:reduce){.review-viewport{transition:none;}}
 </style></head>
 <body>
 <script>document.documentElement.classList.add('quiz-on');</script>
@@ -1319,8 +1323,8 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 </header>
 <div class="offer-purchase">
 <div class="final-price">
-<div class="offer-comparison"><span>De <del>R$ 67,00</del></span></div>
-<strong><small>R$</small> 29,90</strong>
+<div class="offer-comparison"><span>De <del>R$ 29,90</del></span></div>
+<strong><small>R$</small> 19,90</strong>
 <em>Pagamento único · acesso digital</em>
 </div>
 <ul class="final-list">
@@ -1486,6 +1490,30 @@ nextButton.addEventListener('click', () => {
   startReviewAutoplay();
 });
 
+let reviewTouchX = 0;
+let reviewTouchY = 0;
+reviewViewport.addEventListener('touchstart', (event) => {
+  const touch = event.changedTouches[0];
+  reviewTouchX = touch.clientX;
+  reviewTouchY = touch.clientY;
+  reviewViewport.classList.add('is-swiping');
+  window.clearInterval(reviewAutoplay);
+}, { passive: true });
+reviewViewport.addEventListener('touchend', (event) => {
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - reviewTouchX;
+  const deltaY = touch.clientY - reviewTouchY;
+  reviewViewport.classList.remove('is-swiping');
+  if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
+    showReview(activeReview + (deltaX < 0 ? 1 : -1));
+  }
+  startReviewAutoplay();
+}, { passive: true });
+reviewViewport.addEventListener('touchcancel', () => {
+  reviewViewport.classList.remove('is-swiping');
+  startReviewAutoplay();
+}, { passive: true });
+
 
 showReview(0);
 startReviewAutoplay();
@@ -1524,9 +1552,9 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
 
 (() => {
   const routes = {
-    'quiz-3a6': 'lg-3-a-6.html',
-    'quiz-7a9': 'lg-7-a-9.html',
-    'quiz-10a13': 'lg-10-a-13.html',
+    'quiz-3a6': ['3-a-6', 'lg-3-a-6.html'],
+    'quiz-7a9': ['7-a-9', 'lg-7-a-9.html'],
+    'quiz-10a13': ['10-a-13', 'lg-10-a-13.html'],
   };
   let busy = false;
   const resetQuizState = () => {
@@ -1537,18 +1565,22 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
   };
   window.addEventListener('pageshow', resetQuizState);
   resetQuizState();
-  Object.entries(routes).forEach(([id, destination]) => {
+  Object.entries(routes).forEach(([id, route]) => {
     const button = document.getElementById(id);
     button.addEventListener('click', () => {
       if (busy) return;
       busy = true;
       document.querySelectorAll('.quiz-choice').forEach((item) => item.classList.remove('is-selected'));
       button.classList.add('is-pressed', 'is-selected');
-      window.setTimeout(() => {
-        const target = new URL(destination, window.location.href);
-        target.search = window.location.search;
-        window.location.assign(target.href);
-      }, 180);
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'quiz_idade_selecionada', faixa_etaria: route[0] });
+      if (typeof window.fbq === 'function') {
+        window.fbq('trackCustom', 'QuizIdadeSelecionada', { faixa_etaria: route[0] });
+      }
+      const destination = new URL(route[1], window.location.href);
+      const query = new URLSearchParams(window.location.search);
+      query.forEach((value, key) => destination.searchParams.set(key, value));
+      window.setTimeout(() => window.location.assign(destination.href), 180);
     });
   });
 })();

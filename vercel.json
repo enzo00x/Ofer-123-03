@@ -1,1 +1,14 @@
-{"rewrites":[{"source":"/assets/:path*","destination":"https://funil-murphy-presentes-20261128.actualpesto4.chatgpt.site/assets/:path*"}]}
+{
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
