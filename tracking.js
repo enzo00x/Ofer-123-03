@@ -89,6 +89,15 @@
     track('view_item', { items: [{ item_id: product, item_name: '123 Leis de Murphy' }] }, { once: true });
     if (typeof window.fbq === 'function') window.fbq('track', 'ViewContent', { content_ids: [product], content_type: 'product', content_name: '123 Leis de Murphy' });
 
+    document.querySelectorAll('a.cta[href="#oferta-final"]').forEach((button) => {
+      button.addEventListener('click', (clickEvent) => {
+        const target = document.querySelector('#oferta-final');
+        if (!target) return;
+        clickEvent.preventDefault();
+        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+
     const scrollMarks = [10, 25, 50, 75, 90, 100];
     const measureScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;

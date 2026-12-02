@@ -20,3 +20,20 @@
 .bonus-copy{min-width:0!important;align-self:center!important}
 .bonus-copy h3{overflow-wrap:anywhere!important}
 @media(max-width:640px){.bonus-card{grid-template-columns:1fr!important;gap:16px!important;padding:16px!important}.bonus-cover{width:min(230px,72vw)!important;margin:0 auto!important;padding:8px!important}.bonus-copy{text-align:left!important}.bonus-copy .bonus-price{justify-content:flex-start!important}}
+
+/* Movimento leve: transições progressivas, sem saltos ou pulsos bruscos. */
+html{scroll-behavior:smooth!important;scroll-padding-top:18px}
+#oferta-final{scroll-margin-top:18px}
+.cta{animation:none!important;transition:transform .42s cubic-bezier(.22,1,.36,1),box-shadow .42s ease,filter .42s ease!important}
+.cta:hover{transform:translateY(-2px) scale(1.008)!important;filter:saturate(1.03)!important}
+.cta:active{transform:translateY(0) scale(.988)!important;transition-duration:.14s!important}
+.cta::before{animation:ctaShine 7.5s cubic-bezier(.22,1,.36,1) infinite!important;opacity:.72}
+.has-reveal .reveal:not(.is-visible):not(.hero *){opacity:0!important;transform:translate3d(0,22px,0) scale(.992)!important;filter:blur(5px)!important}
+.reveal{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter .8s ease!important;will-change:opacity,transform,filter}
+.reveal.is-visible{opacity:1!important;transform:translate3d(0,0,0) scale(1)!important;filter:blur(0)!important}
+.bonus-card,.final-card,.guarantee-card,.review-card{transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s ease,border-color .7s ease!important}
+.bonus-card:hover,.final-card:hover,.guarantee-card:hover{transform:translateY(-3px)!important;box-shadow:0 24px 60px rgba(23,40,79,.12)!important}
+.final-mockup{display:block!important;width:min(100%,760px)!important;height:auto!important;margin:0 auto 20px!important;object-fit:contain!important;filter:drop-shadow(0 18px 26px rgba(20,49,91,.16))!important}
+@media(max-width:640px){.has-reveal .reveal:not(.is-visible):not(.hero *){transform:translate3d(0,14px,0) scale(.995)!important;filter:blur(3px)!important}.reveal{transition-duration:.72s!important}.final-mockup{margin-bottom:16px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.reveal,.cta,.bonus-card,.final-card,.guarantee-card{transition:none!important;animation:none!important;filter:none!important;transform:none!important}.cta::before{animation:none!important}}
+
