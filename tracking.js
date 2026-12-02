@@ -74,6 +74,15 @@
   window.MurphyTracking = { track, appendAttribution, attribution: { ...storedAttribution }, product };
 
   const onReady = () => {
+    document.querySelectorAll('a.back-to-quiz').forEach((link) => {
+      const destination = appendAttribution(new URL('index.html', location.href).href);
+      link.href = destination;
+      link.addEventListener('click', (clickEvent) => {
+        clickEvent.preventDefault();
+        location.assign(destination);
+      }, { capture: true });
+    });
+
     if (page === 'quiz') {
       track('quiz_view', {}, { once: true });
       document.querySelectorAll('.quiz-choice').forEach((button, index) => {
