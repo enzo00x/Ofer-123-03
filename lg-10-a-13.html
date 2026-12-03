@@ -15,6 +15,7 @@
 <meta content="123 histórias ilustradas, 50 lições sobre frustrações e 40 lições sobre escolhas e influências para jovens de 10 a 13 anos." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="preload" as="image" href="assets/oferta-9-a-13/combo-compre-1-leve-3.webp?v=20261202-perf-1" fetchpriority="high"/>
 <link as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/></noscript>
 <link href="assets/embedded/58bb9b3d8593a09766e6.webp" rel="icon"/>
@@ -393,6 +394,7 @@ body { font-family: Manrope, system-ui, sans-serif; }
 
 /* Renderiza primeiro o que aparece na tela do celular e adia as seções longas. */
 .receive,
+.inside,
 .reviews,
 .bonuses,
 .final-section,
@@ -1170,7 +1172,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <p class="hero-sub"><strong>123 histórias ilustradas</strong> em mais de <strong>120 páginas</strong> prontas para imprimir <strong>+ 80 páginas de presente</strong> com exercícios de reflexão, atividades práticas e lições para a vida.</p>
 </div>
 <div class="hero-product">
-<img alt="Kit educativo Lei de Murphy para Crianças com livro e presentes" data-image-id="asset-imagem-02" decoding="async" fetchpriority="high" height="733" loading="eager" src="assets/embedded/c4dc5f584ba62b612f01.webp" width="1100"/>
+<img alt="Kit 123 Leis de Murphy para jovens: compre 1 e leve 3" decoding="async" fetchpriority="high" height="1086" loading="eager" src="assets/oferta-9-a-13/combo-compre-1-leve-3.webp?v=20261202-perf-1" width="1450"/>
 </div>
 <div class="hero-action">
 <a class="cta cta-main" href="#oferta-final">Quero ver como acessar hoje <span aria-hidden="true" class="cta-arrow">⟶</span></a>
@@ -1369,13 +1371,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <script id="offer-9a13-assets">
 (() => {
   const assetBase = 'assets/oferta-9-a-13/';
-  const assetVersion = '?v=20261202-5';
-  const heroImage = document.querySelector('.hero-product img');
-  heroImage.removeAttribute('data-image-id');
-  heroImage.src = `${assetBase}combo-compre-1-leve-3.webp${assetVersion}`;
-  heroImage.alt = 'Kit 123 Leis de Murphy para jovens: compre 1 e leve 3';
-  heroImage.width = 1450;
-  heroImage.height = 1086;
+  const assetVersion = '?v=20261202-perf-1';
 
   const receiveImages = document.querySelectorAll('.receive-card .receive-cover');
   const receiveAssets = [
@@ -1390,6 +1386,8 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
     image.alt = alt;
     image.width = width;
     image.height = height;
+    image.loading = 'lazy';
+    image.fetchPriority = 'low';
   });
 
   const reviewAssets = [
@@ -1403,8 +1401,10 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
     image.removeAttribute('data-image-id');
     image.src = `${assetBase}${src}${assetVersion}`;
     image.alt = alt;
-    image.removeAttribute('width');
-    image.removeAttribute('height');
+    image.width = index < 2 ? 941 : 1448;
+    image.height = index < 2 ? 1672 : 1086;
+    image.loading = 'lazy';
+    image.fetchPriority = 'low';
   });
 
   const pages = [
@@ -1422,7 +1422,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
   document.querySelectorAll('.marquee-track').forEach((track, rowIndex) => {
     const group = rowIndex === 0 ? pages.slice(0, 5) : pages.slice(5);
     track.innerHTML = [...group, ...group].map(([src, alt], index) =>
-      `<img src="${assetBase}${src}${assetVersion}" alt="${index < group.length ? alt : ''}" ${index >= group.length ? 'aria-hidden="true"' : ''} width="1191" height="1684" loading="lazy" decoding="async">`
+      `<img src="${assetBase}${src}${assetVersion}" alt="${index < group.length ? alt : ''}" ${index >= group.length ? 'aria-hidden="true"' : ''} width="1191" height="1684" loading="lazy" fetchpriority="low" decoding="async">`
     ).join('');
   });
 })();
@@ -1620,7 +1620,6 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
   const press = (button) => {
     [btn36, btn79].forEach((other) => other.classList.remove('is-selected'));
     button.classList.remove('is-pressed');
-    void button.offsetWidth;
     button.classList.add('is-pressed', 'is-selected');
   };
   btn79.addEventListener('click', () => {

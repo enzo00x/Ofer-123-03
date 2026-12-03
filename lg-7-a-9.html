@@ -15,6 +15,7 @@
 <meta content="123 histórias ilustradas, 50 cartões de escolhas e 30 histórias sobre conflitos para crianças de 7 a 9 anos." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="preload" as="image" href="assets/oferta-7-a-9/mockup-pague-1-leve-3.webp?v=perf-1" fetchpriority="high"/>
 <link as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/></noscript>
 <link href="assets/embedded/58bb9b3d8593a09766e6.webp" rel="icon"/>
@@ -393,6 +394,7 @@ body { font-family: Manrope, system-ui, sans-serif; }
 
 /* Renderiza primeiro o que aparece na tela do celular e adia as seções longas. */
 .receive,
+.inside,
 .reviews,
 .bonuses,
 .final-section,
@@ -1136,7 +1138,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <p class="hero-sub"><strong>123 histórias ilustradas</strong> em mais de <strong>120 páginas</strong> prontas para imprimir <strong>+ 80 páginas de presente</strong> com atividades educativas, desafios de reflexão e exercícios práticos.</p>
 </div>
 <div class="hero-product">
-<img alt="Kit Pague 1 e Leve 3 - 123 Leis de Murphy para Crianças" class="offer-combo-mockup" decoding="async" fetchpriority="high" height="1086" loading="eager" src="assets/oferta-7-a-9/mockup-pague-1-leve-3.webp" width="1450"/>
+<img alt="Kit Pague 1 e Leve 3 - 123 Leis de Murphy para Crianças" class="offer-combo-mockup" decoding="async" fetchpriority="high" height="1086" loading="eager" src="assets/oferta-7-a-9/mockup-pague-1-leve-3.webp?v=perf-1" width="1450"/>
 </div>
 <div class="hero-action">
 <a class="cta cta-main" href="#oferta-final">Quero ver como acessar hoje <span aria-hidden="true" class="cta-arrow">⟶</span></a>
@@ -1151,8 +1153,8 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <div aria-label="Prévia das páginas do material" class="marquee-shell">
 <div class="marquee-row marquee-left">
 <div class="marquee-track">
-<img alt="Entregável 1 de 10" decoding="async" height="1414" loading="eager" src="assets/entregaveis-7-a-9/entregavel-01.webp" width="1000"/>
-<img alt="Entregável 2 de 10" decoding="async" height="1414" loading="eager" src="assets/entregaveis-7-a-9/entregavel-02.webp" width="1000"/>
+<img alt="Entregável 1 de 10" decoding="async" fetchpriority="low" height="1414" loading="lazy" src="assets/entregaveis-7-a-9/entregavel-01.webp" width="1000"/>
+<img alt="Entregável 2 de 10" decoding="async" fetchpriority="low" height="1414" loading="lazy" src="assets/entregaveis-7-a-9/entregavel-02.webp" width="1000"/>
 <img alt="Entregável 3 de 10" decoding="async" height="1414" loading="lazy" src="assets/entregaveis-7-a-9/entregavel-03.webp" width="1000"/>
 <img alt="Entregável 4 de 10" decoding="async" height="1414" loading="lazy" src="assets/entregaveis-7-a-9/entregavel-04.webp" width="1000"/>
 <img alt="Entregável 5 de 10" decoding="async" height="1414" loading="lazy" src="assets/entregaveis-7-a-9/entregavel-05.webp" width="1000"/>
@@ -1240,7 +1242,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <div class="review-viewport">
 <div class="review-track">
 <article class="review-slide" aria-label="Avaliação 1 de 4">
-  <img class="review-print" src="assets/avaliacoes-7-a-9/avaliacao-1.webp" alt="Avaliação de cliente 1" width="1200" loading="eager" decoding="async"/>
+  <img class="review-print" src="assets/avaliacoes-7-a-9/avaliacao-1.webp" alt="Avaliação de cliente 1" width="1200" loading="lazy" decoding="async" fetchpriority="low"/>
 </article>
 <article class="review-slide" aria-label="Avaliação 2 de 4">
   <img class="review-print" src="assets/avaliacoes-7-a-9/avaliacao-2.webp" alt="Avaliação de cliente 2" width="1200" loading="lazy" decoding="async"/>
@@ -1529,7 +1531,6 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
   const press = (button) => {
     [btn36, btn79].forEach((other) => other.classList.remove('is-selected'));
     button.classList.remove('is-pressed');
-    void button.offsetWidth;
     button.classList.add('is-pressed', 'is-selected');
   };
   btn79.addEventListener('click', () => {
@@ -1550,6 +1551,8 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
 document.querySelectorAll('img[src*="assets/entregaveis-7-a-9/"], img[src*="assets/embedded/7fe7b1c2c5083705570b.webp"], img[src*="assets/embedded/3e6bf44aa7bbea83f935.webp"], img[src*="assets/embedded/4eac8a9d1cfe0d45c44b.webp"], img[src*="assets/avaliacoes-7-a-9/"]').forEach((image) => {
   const source = new URL(image.getAttribute('src'), location.href);
   source.searchParams.set('v', '20261202-7');
+  image.loading = 'lazy';
+  image.fetchPriority = 'low';
   image.src = source.href;
 });
 </script>
