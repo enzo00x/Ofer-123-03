@@ -1546,7 +1546,14 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
 })();
 </script>
 <link rel="stylesheet" href="presente-modal.css?v=20261202-3"/><link rel="stylesheet" href="conversion-refresh.css?v=20261202-3"/>
-<script defer src="presente-modal.js?v=20261202-6"></script>
+<script>
+document.querySelectorAll('img[src*="assets/entregaveis-7-a-9/"], img[src*="assets/embedded/7fe7b1c2c5083705570b.webp"], img[src*="assets/embedded/3e6bf44aa7bbea83f935.webp"], img[src*="assets/embedded/4eac8a9d1cfe0d45c44b.webp"], img[src*="assets/avaliacoes-7-a-9/"]').forEach((image) => {
+  const source = new URL(image.getAttribute('src'), location.href);
+  source.searchParams.set('v', '20261202-7');
+  image.src = source.href;
+});
+</script>
+<script defer src="presente-modal.js?v=20261202-7"></script>
 </body>
 </html>
 

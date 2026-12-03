@@ -10,7 +10,7 @@
   const cfg = configs[forcedAge] || Object.values(configs).find(x => path.includes(x.match));
   if (!cfg) return;
   cfg.base = root + cfg.dir + '/';
-  cfg.assetVersion = '20261202-6';
+  cfg.assetVersion = cfg.dir === '3-a-6' ? '20261202-7' : '20261202-6';
   cfg.pdfPath = cfg.base + cfg.pdf;
   const versioned = (src) => `${src}?v=${cfg.assetVersion}`;
   cfg.slides = [versioned(cfg.base + 'capa.webp'), ...Array.from({length:cfg.pages},(_,i)=>versioned(cfg.base+'paginas/pagina-'+String(i+2).padStart(2,'0')+'.webp'))];
