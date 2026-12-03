@@ -3,11 +3,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<script async defer src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids=""></script>
-<script>window.pixelId="6b0e3a9558db88b23b36d23e";</script>
-<script async defer src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"></script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZG9FS5D');</script>
-<script>if(navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','zmjjvgb8rb');}</script>
+<script defer src="performance-loader.js?v=20261202-1"></script>
 <script defer src="tracking.js?v=20261202-8"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#eaf6fc" name="theme-color"/>
@@ -1141,7 +1137,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <script>document.documentElement.classList.remove('quiz-on');</script>
 <main aria-labelledby="quiz-title" id="quiz-screen">
 <div class="quiz-box">
-<img alt="123 Leis de Murphy para Crianças" class="quiz-logo" data-image-id="asset-imagem-01" decoding="async" fetchpriority="high" height="401" loading="eager" src="assets/embedded/86010849bef39b1e57ab.webp" width="640"/>
+<img alt="123 Leis de Murphy para Crianças" class="quiz-logo" data-image-id="asset-imagem-01" decoding="async" fetchpriority="low" height="401" loading="lazy" src="assets/embedded/86010849bef39b1e57ab.webp" width="640"/>
 <p class="quiz-tagline">Tudo o que pode dar <em>errado</em>, vira risada</p>
 <p class="quiz-step">Etapa 1 de 2</p>
 <h1 class="quiz-title" id="quiz-title">Qual é a idade do seu filho ou filha?</h1>
@@ -1577,7 +1573,15 @@ reviewViewport.addEventListener('touchcancel', () => {
 
 
 showReview(0);
-startReviewAutoplay();
+if ('IntersectionObserver' in window) {
+  const reviewVisibility = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !document.hidden) startReviewAutoplay();
+    else window.clearInterval(reviewAutoplay);
+  }, { rootMargin: '120px 0px', threshold: 0.05 });
+  reviewVisibility.observe(reviewSlider);
+} else {
+  startReviewAutoplay();
+}
 
 const pageZoom = document.querySelector('.page-zoom');
 const zoomImage = pageZoom.querySelector('img');
@@ -1635,8 +1639,8 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
   document.getElementById('quiz-10a13').addEventListener('click', openLanding);
 })();
 </script>
-<link rel="stylesheet" href="presente-modal.css?v=20261202-3"/><link rel="stylesheet" href="conversion-refresh.css?v=20261202-3"/>
-<script defer src="presente-modal.js?v=20261202-6"></script>
+<link rel="stylesheet" href="presente-modal.css?v=20261202-3"/><link rel="stylesheet" href="conversion-refresh.css?v=20261202-4"/>
+<script defer src="presente-modal.js?v=20261202-8"></script>
 </body>
 </html>
 
