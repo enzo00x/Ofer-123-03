@@ -6,14 +6,8 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#eaf6fc" name="theme-color"/>
 <title>123 Leis de Murphy para Crianças</title>
-<!-- UTMify: carregado uma única vez para acompanhar quiz e ofertas na mesma página -->
-<script async defer src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids=""></script>
-<script>window.pixelId="6b0e3a9558db88b23b36d23e";</script>
-<script async defer src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"></script>
-<!-- Google Tag Manager: GA4 G-6M1L7D5L19 deve ser publicado por este contêiner -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WZG9FS5D');</script>
-<!-- Microsoft Clarity: não carrega quando o navegador sinaliza GPC/DNT -->
-<script>if(navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','zmjjvgb8rb');}</script>
+<!-- Tracking entra após o conteúdo essencial ou na primeira interação. -->
+<script defer src="performance-loader.js?v=20261202-1"></script>
 <script defer src="tracking.js?v=20261202-8"></script>
 <meta content="123 histórias ilustradas, 40 cards visuais e 30 histórias sobre emoções para crianças de 3 a 6 anos." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -1176,7 +1170,7 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <p class="hero-sub">Leiam juntos histórias sobre esperar a vez, aceitar mudanças e conversar sobre o que seu filho sente quando algo dá errado.</p>
 </div>
 <div class="hero-product">
-<img alt="Kit educativo Lei de Murphy para Crianças com livro e presentes" data-image-id="asset-imagem-02" decoding="async" fetchpriority="high" height="733" loading="eager" src="assets/embedded/c4dc5f584ba62b612f01.webp" width="1100"/>
+<img alt="Kit educativo Lei de Murphy para Crianças com livro e presentes" data-image-id="asset-imagem-02" decoding="async" fetchpriority="low" height="733" loading="lazy" src="assets/embedded/c4dc5f584ba62b612f01.webp" width="1100"/>
 </div>
 <div class="hero-action">
 <a class="cta cta-main" href="#oferta-final">QUERO VER COMO ACESSAR HOJE <span aria-hidden="true" class="cta-arrow">⟶</span></a>
@@ -1522,7 +1516,15 @@ reviewViewport.addEventListener('touchcancel', () => {
 
 
 showReview(0);
-startReviewAutoplay();
+if ('IntersectionObserver' in window) {
+  const reviewVisibility = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !document.hidden) startReviewAutoplay();
+    else window.clearInterval(reviewAutoplay);
+  }, { rootMargin: '120px 0px', threshold: 0.05 });
+  reviewVisibility.observe(reviewSlider);
+} else {
+  startReviewAutoplay();
+}
 
 const pageZoom = document.querySelector('.page-zoom');
 const zoomImage = pageZoom.querySelector('img');
