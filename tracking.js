@@ -53,7 +53,7 @@
     if (typeof window.fbq === 'function') {
       const metaName = metaNames[name] || name;
       const clean = {
-        content_ids: [product], content_name: '123 Leis de Murphy', content_type: 'product',
+        content_name: '123 Leis de Murphy', content_type: 'product',
         value: params.value, currency: params.currency
       };
       Object.keys(clean).forEach((item) => clean[item] === undefined && delete clean[item]);
@@ -96,7 +96,7 @@
 
     track('landing_page_view', {}, { once: true });
     track('view_item', { items: [{ item_id: product, item_name: '123 Leis de Murphy' }] }, { once: true });
-    if (typeof window.fbq === 'function') window.fbq('track', 'ViewContent', { content_ids: [product], content_type: 'product', content_name: '123 Leis de Murphy' });
+    if (typeof window.fbq === 'function') window.fbq('track', 'ViewContent', { content_type: 'product', content_name: '123 Leis de Murphy' });
 
     document.querySelectorAll('a.cta[href="#oferta-final"]').forEach((button) => {
       button.addEventListener('click', (clickEvent) => {
