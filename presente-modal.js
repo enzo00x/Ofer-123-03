@@ -29,6 +29,7 @@
   const modal=overlay.querySelector('.gift-modal'), track=overlay.querySelector('.gift-track'), dots=overlay.querySelector('.gift-dots'), count=overlay.querySelector('.gift-count'), download=overlay.querySelector('.gift-download'), recovery=overlay.querySelector('.gift-recovery'), play=overlay.querySelector('.gift-play');
   cfg.slides.forEach((src,i)=>{ const slide=document.createElement('div'); slide.className='gift-slide'; const img=document.createElement('img'); img.alt=i===0?`Capa de ${cfg.name}`:`Página ${i} de ${cfg.name}`; img.loading='eager'; img.decoding='async'; img.addEventListener('error',()=>{if(img.dataset.retried)return;img.dataset.retried='true';const retry=new URL(img.currentSrc||img.src,location.href);retry.searchParams.set('retry',Date.now());img.src=retry.href;event('asset_load_retry',{asset:retry.pathname});}); if(i===0){img.src=src;img.fetchPriority='high';}else{img.dataset.src=src;} slide.appendChild(img); track.appendChild(slide); const dot=document.createElement('span'); dot.className='gift-dot'+(i===0?' active':''); dots.appendChild(dot); });
   const slides=[...track.children], dotEls=[...dots.children]; let current=0, lastFocus=null, busy=false, autoTimer=null, paused=false;
+  const coarsePointer=matchMedia('(pointer: coarse)').matches;
   const downloadLabel=download.querySelector('span:last-child');
   const event=(name,extra={},options={})=>{
     if(window.MurphyTracking) return window.MurphyTracking.track(name,{product_variant:cfg.dir,...extra},options);
@@ -36,10 +37,26 @@
     window.dataLayer.push({event:name,product_variant:cfg.dir,...extra});
   };
   const update=(index,interaction=false)=>{ current=Math.max(0,Math.min(index,slides.length-1)); dotEls.forEach((d,i)=>d.classList.toggle('active',i===current)); count.textContent=`${current+1} / ${slides.length}`; if(interaction) event('surprise_carousel_interaction',{page_number:current+1}); };
-  const ensureSlide=(index)=>{[index-1,index,index+1,index+2].forEach(i=>{const img=slides[i]?.querySelector('img[data-src]');if(img){img.src=img.dataset.src;delete img.dataset.src;}})};
+  const loadSlide=(index)=>{const img=slides[index]?.querySelector('img[data-src]');if(!img)return Promise.resolve();img.src=img.dataset.src;delete img.dataset.src;return img.decode?.().catch(()=>{})||Promise.resolve();};
+  const ensureSlide=(index)=>{[index-1,index,index+1].forEach(i=>loadSlide(i));};
+  const warmCarousel=()=>{
+    let cursor=1;
+    const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    const constrained=connection?.saveData||/2g/.test(connection?.effectiveType||'');
+    const next=()=>{
+      while(cursor<slides.length&&!slides[cursor].querySelector('img[data-src]'))cursor++;
+      if(cursor>=slides.length)return;
+      loadSlide(cursor++).finally(()=>{
+        if('requestIdleCallback' in window)requestIdleCallback(next,{timeout:constrained?1800:700});
+        else setTimeout(next,constrained?700:120);
+      });
+    };
+    if('requestIdleCallback' in window)requestIdleCallback(next,{timeout:1200});
+    else setTimeout(next,350);
+  };
   const go=(index,interaction=true)=>{ update(index,interaction); ensureSlide(current); slides[current].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'}); };
   const stopAuto=()=>{clearTimeout(autoTimer);autoTimer=null;};
-  const scheduleAuto=(delay=4000)=>{stopAuto();if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches||!overlay.classList.contains('is-open')||document.hidden)return;autoTimer=setTimeout(()=>{go(current===slides.length-1?0:current+1,false);scheduleAuto(4000)},delay)};
+  const scheduleAuto=(delay=4000)=>{stopAuto();if(coarsePointer||paused||matchMedia('(prefers-reduced-motion: reduce)').matches||!overlay.classList.contains('is-open')||document.hidden)return;autoTimer=setTimeout(()=>{go(current===slides.length-1?0:current+1,false);scheduleAuto(4000)},delay)};
   const manual=fn=>{paused=true;play.textContent='Retomar';play.setAttribute('aria-label','Retomar apresentação');stopAuto();fn();};
   const checkoutUrl=()=>window.MurphyTracking?.appendAttribution(cfg.checkout) || (()=>{ const u=new URL(cfg.checkout,location.href); const q=new URLSearchParams(location.search); q.forEach((v,k)=>u.searchParams.set(k,v)); return u.href; })();
   const trackCheckout=(checkout)=>{ const payload={checkout_url:checkout,value:19.90,currency:'BRL',items:[{item_id:`murphy_${cfg.dir.replaceAll('-','_')}`,item_name:'123 Leis de Murphy',price:19.90,quantity:1}]}; event('checkout_click',payload); event('InitiateCheckout',payload,{once:true,key:'initiate_checkout'}); event('begin_checkout',payload,{once:true,key:'begin_checkout'}); };
@@ -60,6 +77,8 @@
   download.addEventListener('click',downloadAndCheckout);
   overlay.querySelector('.gift-skip').addEventListener('click',directCheckout);
   overlay.setAttribute('aria-hidden','true');
+  if(document.readyState==='complete')setTimeout(warmCarousel,250);
+  else window.addEventListener('load',()=>setTimeout(warmCarousel,250),{once:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else if(overlay.classList.contains('is-open'))scheduleAuto(4000)});
   window.addEventListener('pageshow',()=>{resetCheckoutState();document.documentElement.classList.remove('gift-lock');document.body.classList.remove('gift-lock');overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');});
 })();
