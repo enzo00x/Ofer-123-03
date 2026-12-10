@@ -65,6 +65,32 @@ html{scroll-behavior:smooth!important;scroll-padding-top:18px}
   .gift-track {
     transition-duration: .32s !important;
   }
+
+  /* No celular o visitante controla o carrossel com o dedo. Além de ficar mais
+     previsível, isso elimina a animação infinita que consumia GPU durante toda
+     a navegação. */
+  .marquee-shell .marquee-row {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y !important;
+    scrollbar-width: none;
+  }
+  .marquee-shell .marquee-row::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee-shell .marquee-track,
+  .marquee-shell .marquee-right .marquee-track {
+    width: max-content !important;
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .marquee-shell .marquee-track img {
+    scroll-snap-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

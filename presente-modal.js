@@ -39,14 +39,14 @@
   const update=(index,interaction=false)=>{ current=Math.max(0,Math.min(index,slides.length-1)); dotEls.forEach((d,i)=>d.classList.toggle('active',i===current)); count.textContent=`${current+1} / ${slides.length}`; if(interaction) event('surprise_carousel_interaction',{page_number:current+1}); };
   const loadSlide=(index)=>{const img=slides[index]?.querySelector('img[data-src]');if(!img)return Promise.resolve();img.src=img.dataset.src;delete img.dataset.src;return img.decode?.().catch(()=>{})||Promise.resolve();};
   const ensureSlide=(index)=>{[index-1,index,index+1].forEach(i=>loadSlide(i));};
-  const warmCarousel=()=>{
-    let cursor=1;
+  let warmCursor=1;
+  const warmCarousel=(limit=4)=>{
     const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
     const constrained=connection?.saveData||/2g/.test(connection?.effectiveType||'');
     const next=()=>{
-      while(cursor<slides.length&&!slides[cursor].querySelector('img[data-src]'))cursor++;
-      if(cursor>=slides.length)return;
-      loadSlide(cursor++).finally(()=>{
+      while(warmCursor<slides.length&&!slides[warmCursor].querySelector('img[data-src]'))warmCursor++;
+      if(warmCursor>=slides.length||warmCursor>=limit)return;
+      loadSlide(warmCursor++).finally(()=>{
         if('requestIdleCallback' in window)requestIdleCallback(next,{timeout:constrained?1800:700});
         else setTimeout(next,constrained?700:120);
       });
@@ -54,7 +54,14 @@
     if('requestIdleCallback' in window)requestIdleCallback(next,{timeout:1200});
     else setTimeout(next,350);
   };
-  const go=(index,interaction=true)=>{ update(index,interaction); ensureSlide(current); slides[current].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'}); };
+  const centerSlide=(index,behavior)=>{
+    const slide=slides[index];
+    if(!slide)return;
+    const left=Math.max(0,slide.offsetLeft-(track.clientWidth-slide.clientWidth)/2);
+    if(typeof track.scrollTo==='function')track.scrollTo({left,behavior});
+    else track.scrollLeft=left;
+  };
+  const go=(index,interaction=true)=>{ update(index,interaction); ensureSlide(current); centerSlide(current,matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'); };
   const stopAuto=()=>{clearTimeout(autoTimer);autoTimer=null;};
   const scheduleAuto=(delay=4000)=>{stopAuto();if(coarsePointer||paused||matchMedia('(prefers-reduced-motion: reduce)').matches||!overlay.classList.contains('is-open')||document.hidden)return;autoTimer=setTimeout(()=>{go(current===slides.length-1?0:current+1,false);scheduleAuto(4000)},delay)};
   const manual=fn=>{paused=true;play.textContent='Retomar';play.setAttribute('aria-label','Retomar apresentação');stopAuto();fn();};
@@ -64,7 +71,7 @@
   const redirectToCheckout=(checkout)=>{setTimeout(()=>{try{window.location.assign(checkout);}catch(error){event('checkout_redirect_error',{message:String(error?.message||error),checkout_url:checkout});resetCheckoutState();}},650)};
   const downloadAndCheckout=()=>{ if(busy)return; busy=true; download.disabled=true; downloadLabel.textContent='Download iniciado! Abrindo checkout...'; const checkout=checkoutUrl(); event('sample_download_and_checkout'); trackCheckout(checkout); try { const a=document.createElement('a'); a.href=cfg.pdfPath; a.download=cfg.pdf; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove(); event('sample_download',{download_url:cfg.pdfPath}); recovery.classList.add('show'); } catch(error) { event('sample_download_error',{message:String(error?.message||error)}); resetCheckoutState(); return; } redirectToCheckout(checkout); };
   const directCheckout=()=>{if(busy)return;busy=true;const checkout=checkoutUrl();event('direct_checkout');trackCheckout(checkout);redirectToCheckout(checkout);};
-  const open=()=>{ resetCheckoutState(); lastFocus=document.activeElement; paused=false; play.textContent='Pausar'; play.setAttribute('aria-label','Pausar apresentação'); ensureSlide(0); go(0,false); document.documentElement.classList.add('gift-lock'); document.body.classList.add('gift-lock'); overlay.classList.add('is-open'); overlay.setAttribute('aria-hidden','false'); scheduleAuto(5000); setTimeout(()=>overlay.querySelector('.gift-close').focus(),50); event('surprise_view'); };
+  const open=()=>{ resetCheckoutState(); lastFocus=document.activeElement; paused=false; play.textContent='Pausar'; play.setAttribute('aria-label','Pausar apresentação'); update(0,false); ensureSlide(0); document.documentElement.classList.add('gift-lock'); document.body.classList.add('gift-lock'); overlay.classList.add('is-open'); overlay.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>centerSlide(0,'auto')); warmCarousel(slides.length); scheduleAuto(5000); setTimeout(()=>overlay.querySelector('.gift-close').focus(),50); event('surprise_view'); };
   const close=()=>{ stopAuto(); overlay.classList.remove('is-open'); overlay.setAttribute('aria-hidden','true'); document.documentElement.classList.remove('gift-lock'); document.body.classList.remove('gift-lock'); lastFocus?.focus?.(); event('surprise_close'); };
   trigger.addEventListener('click',e=>{e.preventDefault(); trigger.classList.add('is-pressed'); setTimeout(()=>trigger.classList.remove('is-pressed'),220); open();});
   overlay.querySelector('.gift-close').addEventListener('click',close); overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
@@ -80,6 +87,6 @@
   if(document.readyState==='complete')setTimeout(warmCarousel,250);
   else window.addEventListener('load',()=>setTimeout(warmCarousel,250),{once:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else if(overlay.classList.contains('is-open'))scheduleAuto(4000)});
-  window.addEventListener('pageshow',()=>{resetCheckoutState();document.documentElement.classList.remove('gift-lock');document.body.classList.remove('gift-lock');overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');});
+  window.addEventListener('pageshow',(browserEvent)=>{if(!browserEvent.persisted)return;resetCheckoutState();document.documentElement.classList.remove('gift-lock');document.body.classList.remove('gift-lock');overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');});
 })();
 
