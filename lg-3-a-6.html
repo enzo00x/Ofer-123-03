@@ -1311,7 +1311,33 @@ html.quiz-on #quiz-screen { background: radial-gradient(circle at 12% 16%, rgba(
 <div class="zoom-close-wrap"><button aria-label="Fechar página ampliada" class="zoom-close" type="button">×</button></div>
 <div class="zoom-scroll"><img alt=""/></div>
 </dialog>
-<script>document.querySelectorAll("img[data-shared-image]").forEach(function(i){var o=document.querySelector('img[data-image-id="'+i.dataset.sharedImage+'" ]');if(o)i.src=o.getAttribute("src");});</script><script>
+<script>document.querySelectorAll("img[data-shared-image]").forEach(function(i){var o=document.querySelector('img[data-image-id="'+i.dataset.sharedImage+'" ]');if(o)i.src=o.getAttribute("src");});</script>
+<script>
+(() => {
+  const section = document.querySelector('.inside');
+  if (!section) return;
+  const pages = [...section.querySelectorAll('img[src]:not([aria-hidden="true"])')];
+  let warmed = false;
+  const warmPages = () => {
+    if (warmed) return;
+    warmed = true;
+    pages.forEach((image) => {
+      image.loading = 'eager';
+      image.fetchPriority = 'low';
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      warmPages();
+      observer.disconnect();
+    }, { rootMargin: '1600px 0px', threshold: 0 });
+    observer.observe(section);
+  } else {
+    window.addEventListener('load', warmPages, { once: true });
+  }
+})();
+</script><script>
 const copyrightYear = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/Sao_Paulo',
   year: 'numeric',
@@ -1390,6 +1416,7 @@ const nextButton = document.querySelector('.slider-arrow.next');
 const reviewSlider = document.querySelector('.review-slider');
 let activeReview = 0;
 let reviewAutoplay;
+const reviewCanAutoplay = !matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches;
 
 const reviewViewport = document.querySelector(".review-viewport");
 function sizeReview(){const slide=reviewSlides[activeReview]; if(slide && slide.offsetHeight>0) reviewViewport.style.height=slide.offsetHeight+"px";}
@@ -1410,6 +1437,7 @@ function showReview(index) {
 
 function startReviewAutoplay() {
   window.clearInterval(reviewAutoplay);
+  if (!reviewCanAutoplay) return;
   reviewAutoplay = window.setInterval(() => showReview(activeReview + 1), 10000);
 }
 
@@ -1528,7 +1556,7 @@ document.querySelectorAll('.marquee-track img').forEach((page) => {
   document.getElementById('quiz-10a13').addEventListener('click', openLanding);
 })();
 </script>
-<link rel="stylesheet" href="presente-modal.css?v=20261202-3"/><link rel="stylesheet" href="conversion-refresh.css?v=20261210-1"/>
+<link rel="stylesheet" href="presente-modal.css?v=20261202-3"/><link rel="stylesheet" href="conversion-refresh.css?v=20261210-2"/>
 <script defer src="presente-modal.js?v=20261210-1"></script>
 </body>
 </html>

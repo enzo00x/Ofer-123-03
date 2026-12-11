@@ -91,6 +91,17 @@ html{scroll-behavior:smooth!important;scroll-padding-top:18px}
   .marquee-shell .marquee-track img {
     scroll-snap-align: center;
   }
+  .inside .marquee-shell {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .inside .marquee-track img[aria-hidden="true"] {
+    display: none !important;
+  }
+  .inside .marquee-track img {
+    contain: layout paint;
+    box-shadow: 0 6px 16px rgba(23,40,79,.08) !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
